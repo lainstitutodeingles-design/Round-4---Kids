@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>At School! Round 4 🏆 Classroom Objects & Colours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#FFE9C7;
+    --board:#B24A00;
+    --sun:#FFD23F;
+    --coral:#FF5C5C;
+    --mint:#2FBF9F;
+    --lav:#8E7CFF;
+    --pink:#FF6FB0;
+    --orange:#FF8F3C;
+    --gold:#F2B705;
+    --cream:#FFFDF6;
+    --ink:#3A2410;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    background:linear-gradient(180deg,var(--sky) 0%, #FFF6E5 45%, #FFE8F0 100%);
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:60px;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.chalk{font-family:'Baloo 2',cursive;}
+
+  header{position:relative; text-align:center; padding:36px 16px 90px;}
+  header h1{
+    font-size:clamp(28px,6vw,46px); color:var(--board); margin:0;
+    text-shadow:3px 3px 0 #fff, 6px 6px 0 rgba(0,0,0,.06);
+  }
+  header p{font-weight:800; color:#8a5a30; font-size:clamp(14px,2.5vw,18px); margin:8px 0 0;}
+  .badge{
+    position:absolute; top:14px; right:6%; font-family:'Baloo 2'; font-size:14px;
+    background:var(--coral); color:#fff; padding:6px 14px; border-radius:999px;
+    box-shadow:0 4px 0 rgba(0,0,0,.12); transform:rotate(6deg);
+  }
+  .trophy{position:absolute; top:6px; left:6%; font-size:50px; animation:bounce 2.2s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-12px) rotate(6deg);}}
+
+  nav{
+    display:flex; flex-wrap:wrap; gap:12px; justify-content:center;
+    max-width:900px; margin:-60px auto 30px; padding:0 16px; position:relative; z-index:2;
+  }
+  nav button{
+    font-family:'Baloo 2',cursive; font-size:16px; border:none; border-radius:16px;
+    padding:14px 18px; cursor:pointer; color:#fff; box-shadow:0 6px 0 rgba(0,0,0,.15);
+    transition:transform .12s ease;
+  }
+  nav button:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.15);}
+  nav button.active{outline:4px solid #fff; outline-offset:-8px;}
+  nav button:nth-child(1){background:var(--orange);}
+  nav button:nth-child(2){background:var(--pink);}
+  nav button:nth-child(3){background:var(--mint);}
+  nav button:nth-child(4){background:var(--lav);}
+
+  main{max-width:900px; margin:0 auto; padding:0 16px;}
+  .panel{
+    background:var(--cream); border-radius:28px; padding:26px;
+    box-shadow:0 10px 0 rgba(0,0,0,.06), 0 14px 30px rgba(0,0,0,.08);
+    display:none; animation:pop .25s ease;
+  }
+  .panel.show{display:block;}
+  @keyframes pop{from{opacity:0; transform:scale(.97);} to{opacity:1; transform:scale(1);}}
+  .panel h2{margin-top:0; color:var(--board); font-size:26px;}
+  .sub{font-weight:800; color:#a17a55; margin-top:-6px; margin-bottom:18px;}
+  .score-pill{
+    display:inline-block; background:var(--sun); color:var(--ink); font-family:'Baloo 2';
+    padding:6px 16px; border-radius:999px; font-size:15px; box-shadow:0 4px 0 rgba(0,0,0,.1);
+  }
+
+  /* Exercise 1: multiple choice - riddles */
+  .mc-card{
+    background:#FFF3E4; border:3px dashed var(--orange); border-radius:22px;
+    padding:22px; text-align:center; margin-bottom:18px;
+  }
+  .mc-riddle{font-family:'Baloo 2'; font-size:18px; margin-bottom:14px; color:var(--board); line-height:1.4;}
+  .options{display:flex; flex-wrap:wrap; gap:12px; justify-content:center;}
+  .opt-btn{
+    font-family:'Nunito'; font-weight:800; font-size:16px;
+    background:#fff; border:3px solid var(--orange); color:var(--board);
+    border-radius:14px; padding:12px 18px; cursor:pointer; transition:all .15s;
+  }
+  .opt-btn:hover{background:var(--orange); color:#fff;}
+  .opt-btn.correct{background:#7BD389; border-color:#7BD389; color:#fff;}
+  .opt-btn.wrong{background:var(--coral); border-color:var(--coral); color:#fff;}
+  .go-btn{
+    font-family:'Baloo 2'; font-size:16px; background:var(--sun); border:none;
+    padding:10px 22px; border-radius:14px; cursor:pointer; box-shadow:0 5px 0 rgba(0,0,0,.12);
+  }
+  .go-btn:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.12);}
+  .nav-row{display:flex; justify-content:center; gap:14px; margin-top:14px;}
+
+  /* Exercise 2: drag and drop - pack the school bag (sort into 2 baskets) */
+  .baskets{display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-bottom:20px;}
+  .basket{
+    flex:1; min-width:220px; min-height:150px;
+    background:#FFF0F7; border:3px dashed var(--pink); border-radius:20px;
+    padding:14px; text-align:center;
+  }
+  .basket h3{margin:0 0 10px; font-family:'Baloo 2'; color:var(--board); font-size:17px;}
+  .basket-items{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; min-height:60px;}
+  .basket .placed-chip{
+    background:#7BD389; color:#fff; font-weight:800; padding:6px 12px; border-radius:10px; font-size:14px;
+  }
+  .word-bank{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px;}
+  .word-chip{
+    font-family:'Nunito'; font-weight:800; background:var(--pink); color:#fff;
+    padding:10px 16px; border-radius:12px; cursor:grab; user-select:none;
+    box-shadow:0 4px 0 rgba(0,0,0,.12);
+  }
+  .word-chip.used{opacity:.25; cursor:not-allowed;}
+
+  /* Exercise 3: match pairs (opposite colours / rhymes) */
+  .match-wrap{display:flex; justify-content:space-between; gap:40px;}
+  .match-col{display:flex; flex-direction:column; gap:14px; flex:1;}
+  .match-item{
+    font-family:'Baloo 2'; font-size:15px; text-align:center;
+    background:#fff; border:3px solid var(--mint); border-radius:14px; padding:12px;
+    cursor:pointer; transition:all .15s;
+  }
+  .match-item.selected{background:var(--mint); color:#fff;}
+  .match-item.matched{background:#7BD389; border-color:#7BD389; color:#fff; cursor:default;}
+
+  /* Exercise 4: fill in the blank - free typing, mixed */
+  .fib-item{
+    background:#F4FBFF; border-radius:16px; padding:16px 18px; margin-bottom:14px;
+    font-family:'Baloo 2'; font-size:17px; color:var(--board);
+  }
+  .fib-item input{
+    font-family:'Nunito'; font-weight:800; font-size:16px;
+    border:2px solid var(--lav); border-radius:10px; padding:6px 10px; width:140px; text-align:center;
+  }
+  .fib-item input.ok{border-color:#7BD389; background:#EEFCEF;}
+  .fib-item input.bad{border-color:var(--coral); background:#FFEEEE;}
+
+  .celebrate{
+    text-align:center; font-family:'Baloo 2'; font-size:22px; color:var(--board);
+    display:none; margin-top:16px;
+  }
+  .celebrate.show{display:block; animation:pop .4s ease;}
+  footer{text-align:center; color:#b89a7a; font-weight:800; margin-top:30px; font-size:13px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="trophy">🏆</div>
+  <div class="badge">Round 4 🔁🔁🔁</div>
+  <h1 class="chalk">At School! 🏆</h1>
+  <p>Classroom objects & Colours — ¡Cuarta ronda, nivel experto!</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPanel(0)">1️⃣ Adivinanzas</button>
+  <button onclick="showPanel(1)">2️⃣ Arrastra 🖐️</button>
+  <button onclick="showPanel(2)">3️⃣ Une 🔗</button>
+  <button onclick="showPanel(3)">4️⃣ Completa ✍️</button>
+</nav>
+
+<main>
+
+  <!-- PANEL 1: MULTIPLE CHOICE - riddles -->
+  <section class="panel show" id="panel0">
+    <h2>Guess the object! 🕵️</h2>
+    <p class="sub">Leé la adivinanza y elegí la respuesta correcta. <span class="score-pill" id="mcScore">0 / 6</span></p>
+    <div id="mcContainer"></div>
+    <div class="celebrate" id="mcCelebrate">🎉 ¡Sos un genio de las adivinanzas! 🎉</div>
+  </section>
+
+  <!-- PANEL 2: DRAG AND DROP - sort items into two school bags -->
+  <section class="panel" id="panel1">
+    <h2>Pack your school bag! 🎒</h2>
+    <p class="sub">Arrastrá cada cosa a la mochila correcta. <span class="score-pill" id="dndScore">0 / 8</span></p>
+    <div class="baskets">
+      <div class="basket" id="basketWrite">
+        <h3>✏️ Things to write with</h3>
+        <div class="basket-items" id="basketWriteItems"></div>
+      </div>
+      <div class="basket" id="basketFurniture">
+        <h3>🪑 Furniture</h3>
+        <div class="basket-items" id="basketFurnitureItems"></div>
+      </div>
+    </div>
+    <div class="word-bank" id="wordBank"></div>
+    <div class="nav-row"><button class="go-btn" onclick="resetDnd()">🔄 Intentar de nuevo</button></div>
+    <div class="celebrate" id="dndCelebrate">🎉 ¡Empacaste todo perfecto! 🎉</div>
+  </section>
+
+  <!-- PANEL 3: MATCH -->
+  <section class="panel" id="panel2">
+    <h2>Match the questions! 🔗</h2>
+    <p class="sub">Uní cada pregunta con su respuesta correcta. <span class="score-pill" id="matchScore">0 / 5</span></p>
+    <div class="match-wrap">
+      <div class="match-col" id="matchLeft"></div>
+      <div class="match-col" id="matchRight"></div>
+    </div>
+    <div class="nav-row"><button class="go-btn" onclick="resetMatch()">🔄 Intentar de nuevo</button></div>
+    <div class="celebrate" id="matchCelebrate">🎉 ¡Uniste todas las preguntas! 🎉</div>
+  </section>
+
+  <!-- PANEL 4: FILL IN THE BLANK -->
+  <section class="panel" id="panel3">
+    <h2>Final challenge! ✍️</h2>
+    <p class="sub">Completá las oraciones vos solo/a. <span class="score-pill" id="fibScore">0 / 6</span></p>
+    <div id="fibContainer"></div>
+    <div class="nav-row"><button class="go-btn" onclick="checkFib()">✅ Revisar</button></div>
+    <div class="celebrate" id="fibCelebrate">🏆 ¡Completaste las 4 rondas de Unit 1! 🏆</div>
+  </section>
+
+</main>
+
+<footer>Hecho con 🧡 para La Academia — Unit 1: At school (Round 4)</footer>
+
+<script>
+function showPanel(i){
+  document.querySelectorAll('.panel').forEach((p,idx)=>p.classList.toggle('show', idx===i));
+  document.querySelectorAll('nav button').forEach((b,idx)=>b.classList.toggle('active', idx===i));
+}
+
+/* ---------- EXERCISE 1: RIDDLES ---------- */
+const riddleData = [
+  {riddle:"I am long and thin. You use me to draw straight lines. What am I?", correct:"a ruler", options:["a ruler","a chair","a book"]},
+  {riddle:"I have many pages and I am full of stories. What am I?", correct:"a book", options:["a bag","a book","scissors"]},
+  {riddle:"I am sharp and I cut paper. Be careful with me! What am I?", correct:"scissors", options:["scissors","a pencil","a rubber"]},
+  {riddle:"You sit on me at school. What am I?", correct:"a chair", options:["a desk","a chair","a bag"]},
+  {riddle:"I clean your mistakes when you write with a pencil. What am I?", correct:"a rubber", options:["a rubber","a pen","a ruler"]},
+  {riddle:"I carry your books and pencil case to school. What am I?", correct:"a bag", options:["a desk","a bag","a book"]},
+];
+let mcCorrectCount = 0;
+let mcAnswered = new Set();
+
+function renderMc(){
+  const c = document.getElementById('mcContainer');
+  c.innerHTML = '';
+  riddleData.forEach((item,idx)=>{
+    const opts = [...item.options].sort(()=>Math.random()-0.5);
+    const card = document.createElement('div');
+    card.className = 'mc-card';
+    card.innerHTML = `
+      <div class="mc-riddle">🤔 ${item.riddle}</div>
+      <div class="options">
+        ${opts.map(o=>`<button class="opt-btn" data-idx="${idx}" data-val="${o}">${o}</button>`).join('')}
+      </div>`;
+    c.appendChild(card);
+  });
+  c.querySelectorAll('.opt-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const idx = btn.dataset.idx;
+      if(mcAnswered.has(idx)) return;
+      const card = btn.closest('.mc-card');
+      const correctVal = riddleData[idx].correct;
+      if(btn.dataset.val === correctVal){
+        btn.classList.add('correct');
+        mcCorrectCount++;
+      } else {
+        btn.classList.add('wrong');
+        card.querySelectorAll('.opt-btn').forEach(b=>{ if(b.dataset.val===correctVal) b.classList.add('correct'); });
+      }
+      mcAnswered.add(idx);
+      card.querySelectorAll('.opt-btn').forEach(b=>b.style.pointerEvents='none');
+      updateMcScore();
+    });
+  });
+}
+function updateMcScore(){
+  document.getElementById('mcScore').textContent = `${mcCorrectCount} / ${riddleData.length}`;
+  if(mcAnswered.size === riddleData.length) document.getElementById('mcCelebrate').classList.add('show');
+}
+renderMc();
+
+/* ---------- EXERCISE 2: DRAG AND DROP - sort into baskets ---------- */
+const bagData = [
+  {word:"pencil", emoji:"✏️", category:"write"},
+  {word:"pen", emoji:"🖊️", category:"write"},
+  {word:"rubber", emoji:"🧽", category:"write"},
+  {word:"crayon", emoji:"🖍️", category:"write"},
+  {word:"desk", emoji:"🪵", category:"furniture"},
+  {word:"chair", emoji:"🪑", category:"furniture"},
+  {word:"shelf", emoji:"📚", category:"furniture"},
+  {word:"bookcase", emoji:"🗄️", category:"furniture"},
+];
+let dndPlaced = 0;
+
+function renderDnd(){
+  const wb = document.getElementById('wordBank');
+  const writeZone = document.getElementById('basketWriteItems');
+  const furnitureZone = document.getElementById('basketFurnitureItems');
+  wb.innerHTML = ''; writeZone.innerHTML = ''; furnitureZone.innerHTML = '';
+  dndPlaced = 0;
+  document.getElementById('dndScore').textContent = `0 / ${bagData.length}`;
+  document.getElementById('dndCelebrate').classList.remove('show');
+
+  [document.getElementById('basketWrite'), document.getElementById('basketFurniture')].forEach(basket=>{
+    basket.ondragover = e=>e.preventDefault();
+    basket.ondrop = e=>{
+      e.preventDefault();
+      const uid = e.dataTransfer.getData('text/plain');
+      const chip = document.querySelector(`.word-chip[data-uid="${uid}"]`);
+      if(!chip || chip.classList.contains('used')) return;
+      const category = basket.id === 'basketWrite' ? 'write' : 'furniture';
+      if(chip.dataset.category === category){
+        chip.classList.add('used');
+        const placed = document.createElement('span');
+        placed.className = 'placed-chip';
+        placed.textContent = `${chip.dataset.emoji} ${chip.dataset.word}`;
+        basket.querySelector('.basket-items').appendChild(placed);
+        dndPlaced++;
+        document.getElementById('dndScore').textContent = `${dndPlaced} / ${bagData.length}`;
+        if(dndPlaced === bagData.length) document.getElementById('dndCelebrate').classList.add('show');
+      } else {
+        basket.style.borderColor = 'var(--coral)';
+        setTimeout(()=>basket.style.borderColor='', 400);
+      }
+    };
+  });
+
+  let uid = 0;
+  const shuffled = [...bagData].sort(()=>Math.random()-0.5);
+  shuffled.forEach(item=>{
+    const chip = document.createElement('div');
+    chip.className = 'word-chip';
+    chip.textContent = `${item.emoji} ${item.word}`;
+    chip.draggable = true;
+    chip.dataset.uid = uid++;
+    chip.dataset.category = item.category;
+    chip.dataset.word = item.word;
+    chip.dataset.emoji = item.emoji;
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', chip.dataset.uid);
+    });
+    wb.appendChild(chip);
+  });
+}
+function resetDnd(){ renderDnd(); }
+renderDnd();
+
+/* ---------- EXERCISE 3: MATCH question <-> answer ---------- */
+const qaData = [
+  {q:"What's your favourite colour?", a:"My favourite colour is green."},
+  {q:"Have you got a pencil case?", a:"Yes, I've got a pencil case."},
+  {q:"What is it?", a:"It's a bookcase."},
+  {q:"Is it a red pen?", a:"No, it isn't. It's blue."},
+  {q:"Where's the ruler?", a:"It's on the desk."},
+];
+let matchSelectedLeft = null, matchSelectedLeftKey = null;
+let matchSelectedRight = null, matchSelectedRightKey = null;
+let matchCount = 0;
+
+function renderMatch(){
+  const left = document.getElementById('matchLeft');
+  const right = document.getElementById('matchRight');
+  left.innerHTML = ''; right.innerHTML = '';
+  matchCount = 0; matchSelectedLeft = null; matchSelectedRight = null;
+  document.getElementById('matchScore').textContent = `0 / ${qaData.length}`;
+  document.getElementById('matchCelebrate').classList.remove('show');
+
+  const shuffledLeft = [...qaData].sort(()=>Math.random()-0.5);
+  shuffledLeft.forEach(item=>{
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = item.q;
+    el.dataset.key = qaData.indexOf(item);
+    el.addEventListener('click', ()=>{
+      if(el.classList.contains('matched')) return;
+      document.querySelectorAll('#matchLeft .match-item').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+      matchSelectedLeft = el; matchSelectedLeftKey = el.dataset.key;
+      tryMatch();
+    });
+    left.appendChild(el);
+  });
+
+  const shuffledRight = [...qaData].sort(()=>Math.random()-0.5);
+  shuffledRight.forEach(item=>{
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = item.a;
+    el.dataset.key = qaData.indexOf(item);
+    el.addEventListener('click', ()=>{
+      if(el.classList.contains('matched')) return;
+      document.querySelectorAll('#matchRight .match-item').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+      matchSelectedRight = el; matchSelectedRightKey = el.dataset.key;
+      tryMatch();
+    });
+    right.appendChild(el);
+  });
+}
+function tryMatch(){
+  if(matchSelectedLeft && matchSelectedRight){
+    if(matchSelectedLeftKey === matchSelectedRightKey){
+      matchSelectedLeft.classList.remove('selected'); matchSelectedLeft.classList.add('matched');
+      matchSelectedRight.classList.remove('selected'); matchSelectedRight.classList.add('matched');
+      matchCount++;
+      document.getElementById('matchScore').textContent = `${matchCount} / ${qaData.length}`;
+      if(matchCount === qaData.length) document.getElementById('matchCelebrate').classList.add('show');
+    } else {
+      [matchSelectedLeft, matchSelectedRight].forEach(x=>{
+        x.style.background='var(--coral)'; x.style.color='#fff';
+        setTimeout(()=>{ x.style.background=''; x.style.color=''; x.classList.remove('selected'); }, 500);
+      });
+    }
+    matchSelectedLeft = null; matchSelectedRight = null;
+  }
+}
+function resetMatch(){ renderMatch(); }
+renderMatch();
+
+/* ---------- EXERCISE 4: FILL IN THE BLANK - free typing ---------- */
+const fibData = [
+  {sentence:"My favourite colour is ___.", hint:"🎨", answer:null},
+  {sentence:"I've got a ___ in my bag.", hint:"🎒", answer:null},
+  {sentence:"The ___ is on the desk.", hint:"📏", answer:"ruler"},
+  {sentence:"Show me the ___!", hint:"📘", answer:"book"},
+  {sentence:"It's ___! I've got it.", hint:"✅", answer:"here"},
+  {sentence:"What colour ___ it? It's black.", hint:"⚫", answer:"is"},
+];
+function renderFib(){
+  const c = document.getElementById('fibContainer');
+  c.innerHTML = '';
+  fibData.forEach((item,idx)=>{
+    const parts = item.sentence.split('___');
+    const div = document.createElement('div');
+    div.className = 'fib-item';
+    div.innerHTML = `${item.hint}&nbsp; ${parts[0]}<input type="text" id="fib${idx}" autocomplete="off">${parts[1]}`;
+    c.appendChild(div);
+  });
+}
+function checkFib(){
+  let correct = 0;
+  fibData.forEach((item,idx)=>{
+    const input = document.getElementById(`fib${idx}`);
+    const val = input.value.trim().toLowerCase();
+    if(item.answer === null){
+      // open answer (favourite colour / bag item) - accept any non-empty answer
+      if(val.length > 0){ input.classList.add('ok'); input.classList.remove('bad'); correct++; }
+      else { input.classList.add('bad'); input.classList.remove('ok'); }
+    } else if(val === item.answer){
+      input.classList.add('ok'); input.classList.remove('bad'); correct++;
+    } else {
+      input.classList.add('bad'); input.classList.remove('ok');
+    }
+  });
+  document.getElementById('fibScore').textContent = `${correct} / ${fibData.length}`;
+  if(correct === fibData.length) document.getElementById('fibCelebrate').classList.add('show');
+  else document.getElementById('fibCelebrate').classList.remove('show');
+}
+renderFib();
+</script>
+</body>
+</html>
